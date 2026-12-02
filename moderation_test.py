@@ -35,9 +35,10 @@ PII_PATTERNS = {
 }
 
 PII_KEYWORDS = [
-    "whatsapp", "telegram", "wechat", "instagram", "facebook",
-    "my number", "my phone", "address", "email", "phone number"
-    "bank account", "ic number",
+    # Social apps
+    "whatsapp", "ws", "telegram", "tele", "wechat", "instagram", "ig", "facebook",
+    # Personal & identity info
+    "my number", "phone number", "address", "email", "ic number", "mykad", "bank account",
 ]
 
 def check_personal_info(text: str) -> dict:
@@ -55,10 +56,13 @@ def check_personal_info(text: str) -> dict:
 
 
 # ---------- Loan Information Filtering ----------
+
 LOAN_KEYWORDS = [
-    "interest", "loan", "repay", "repayment", "installment",
-    "lower the price", "discount", "negotiate", "transfer money",
-    "deposit", "private deal", "outside the app",
+    # Loan & repayment
+    "interest", "loan", "repay", "repayment", "installment", "instalment",
+    # Negotiation & off-platform deals
+    "lower the price", "discount", "negotiate", "nego",
+    "transfer money", "bank in", "tng", "duitnow", "deposit", "private deal", "outside the app",
 ]
 
 def check_loan_topic(text: str) -> dict:
@@ -68,7 +72,6 @@ def check_loan_topic(text: str) -> dict:
             return {"allowed": False, "reason": "loan", "detail": keyword}
     return {"allowed": True}
 
-# without LLM
 # ---------- Combine internal n external check ----------
 def check_message(text: str) -> dict:
     # 1. Internal checks (fast, free, offline)
