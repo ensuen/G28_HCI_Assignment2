@@ -9,38 +9,53 @@ A cross-platform Flutter chat application backed by Firebase Cloud Firestore and
 ## How to Run
 
 ### 1. Start the Backend Server (FastAPI + AI Moderation)
-Click the green **`<> Code`** button on this GitHub repository page and select **Download ZIP**. Furthermore, **Unzip (extract)** the downloaded file.
+Click the green **`<> Code`** button on this GitHub repository page and select **Download ZIP**, then **unzip (extract)** the downloaded file.
 
-Open a regular Terminal, navigate into the downloaded project folder (e.g., type `cd ` and drag the folder into the terminal), and run:
+Open a regular Terminal, navigate into the downloaded project folder (e.g., type `cd ` and drag the folder into the terminal), and create/activate a virtual environment based on your operating system:
 
-    # Create and activate virtual environment
-    python3 -m venv venv
-    source venv/bin/activate        # On Windows, use: venv\Scripts\activate
+```bash
+# On macOS / Linux:
+python3 -m venv venv
+source venv/bin/activate
 
-    # Install dependencies
-    python -m pip install -r requirements.txt
+# On Windows (PowerShell):
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
 
-Generate the `.env` file automatically by running this single command in the terminal (replace the placeholder with the shared API key stated in the G28 HCI Assignment 2 Report):
+Next, install the required dependencies (**for both macOS and Windows**):
 
-    # On macOS / Linux:
-    echo 'OPENAI_API_KEY="paste-the-shared-api-key-here"' > .env
+```bash
+python -m pip install -r requirements.txt
+```
 
-    # On Windows (Command Prompt / PowerShell):
-    echo OPENAI_API_KEY="paste-the-shared-api-key-here" > .env
+Generate the `.env` file automatically by running the command for your operating system below (replace `paste-the-shared-api-key-here` with the shared API key stated in the G28 HCI Assignment 2 Report — **keep the quotation marks `""`**):
 
-Start the backend server (keep this terminal running):
+```bash
+# On macOS / Linux:
+echo 'OPENAI_API_KEY="paste-the-shared-api-key-here"' > .env
 
-    python -m uvicorn server:app --reload
+# On Windows (PowerShell):
+Set-Content -Path .env -Value 'OPENAI_API_KEY="paste-the-shared-api-key-here"' -Encoding UTF8
+```
 
-*Verification: You should see `Application startup complete.` and `Uvicorn running on http://127.0.0.1:8000` in the terminal.*
+Start the backend server (**keep this terminal running**):
+
+```bash
+python -m uvicorn server:app --reload
+```
+
+*Verification: You should see `Application startup complete.` and `Uvicorn running on [http://127.0.0.1:8000](http://127.0.0.1:8000)` in the terminal.*
 
 ---
 
 ### 2. Start the Frontend App (Flutter)
-Open a **second** terminal, **navigate into the same downloaded project folder again** (type `cd ` and drag the folder into this new terminal), and run:
+Open a **second** terminal (**important: keep the first backend terminal running in the background—do not close it**), **navigate into the same downloaded project folder again** (type `cd ` and drag the folder into this new terminal), and run:
 
-    flutter pub get
-    flutter run -d chrome
+```bash
+flutter pub get
+flutter run -d chrome
+```
 
 *Verification: Google Chrome will automatically launch the application and connect to Firebase Firestore.*
 
