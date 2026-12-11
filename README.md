@@ -29,7 +29,7 @@ Next, install the required dependencies (**for both macOS and Windows**):
 python -m pip install -r requirements.txt
 ```
 
-Generate the `.env` file automatically by copying and running the pre-filled command for your operating system from **Section 6.2 (Functional Prototype or Appendix B)** of the G28 HCI Assignment 2 Report:
+Generate the `.env` file automatically by copying and running the pre-filled command for your operating system from **Section 6.2 Functional Prototype** or **Appendix B** of the G28 HCI Assignment 2 Report:
 
 ```bash
 # On macOS / Linux:
